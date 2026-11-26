@@ -19,12 +19,15 @@ LINE = "Monday sat me by the kitchen, forgot my order, then billed me for a week
 
 MAX_WORDS = 25
 MAX_CHARS = 180
+REQUIRED_WORD = "Monday"
 
 
 def main():
     words = LINE.split()
     if len(words) > MAX_WORDS:
         raise ValueError("line is %d words, over the 25-word cap" % len(words))
+    if REQUIRED_WORD not in LINE:
+        raise ValueError("line must name Monday: the judge brief weighs the joke about Monday specifically")
     if not 1 <= len(LINE) <= MAX_CHARS:
         raise ValueError("line is %d chars, outside the 1-180 range" % len(LINE))
     if "\n" in LINE or "\r" in LINE:
